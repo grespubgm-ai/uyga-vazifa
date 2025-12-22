@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Uyga Vazifa Ilovasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .task {
+            background: #e9ffe9;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Uyga Vazifa</h1>
+
+<div class="box">
+    <select id="fan">
+        <option>Kimyo</option>
+        <option>Adabiyot</option>
+        <option>Matematika</option>
+        <option>Fizika</option>
+        <option>Ingliz tili</option>
+    </select>
+
+    <input type="date" id="sana">
+
+    <textarea id="vazifa" placeholder="Uyga vazifani yozing..."></textarea>
+
+    <button onclick="qoshish()">➕ Qo‘shish</button>
+
+    <div id="royxat"></div>
+</div>
+
+<script>
+function qoshish() {
+    let fan = document.getElementById("fan").value;
+    let sana = document.getElementById("sana").value;
+    let vazifa = document.getElementById("vazifa").value;
+
+    if (vazifa === "" || sana === "") {
+        alert("Iltimos, hamma joyni to‘ldiring!");
+        return;
+    }
+
+    let div = document.createElement("div");
+    div.className = "task";
+    div.innerHTML = "<b>" + fan + "</b><br>Sana: " + sana + "<br>Vazifa: " + vazifa;
+
+    document.getElementById("royxat").appendChild(div);
+
+    document.getElementById("vazifa").value = "";
+}
+</script>
+
+</body>
+</html>
