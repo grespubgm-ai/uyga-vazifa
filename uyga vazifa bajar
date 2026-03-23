@@ -2,84 +2,282 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>Uyga Vazifa Ilovasi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veo 3 Creative Video AI</title>
     <style>
+        :root {
+            --bg: #0f1220;
+            --card: #181c30;
+            --soft: #242a45;
+            --text: #f4f6ff;
+            --muted: #b7bfdc;
+            --accent: #6a7bff;
+            --accent-2: #8f5bff;
+            --success: #1bbf74;
+            --danger: #ff5f6d;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, Arial, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, #1a2040, #0b0e1b 60%);
+            display: grid;
+            place-items: center;
             padding: 20px;
         }
+
+        .app {
+            width: min(900px, 100%);
+            background: rgba(24, 28, 48, 0.95);
+            border: 1px solid #2f3863;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
         h1 {
-            text-align: center;
+            margin: 0 0 8px;
+            font-size: clamp(24px, 3vw, 34px);
         }
-        .box {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            max-width: 400px;
-            margin: auto;
+
+        .subtitle {
+            margin: 0 0 16px;
+            color: var(--muted);
+            line-height: 1.5;
         }
-        input, select, textarea, button {
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        textarea, select, input {
             width: 100%;
-            margin-top: 10px;
-            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid #3a467d;
+            background: var(--soft);
+            color: var(--text);
+            padding: 12px;
+            font-size: 15px;
         }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
         button {
-            background: green;
+            width: 100%;
+            margin-top: 6px;
+            padding: 13px;
+            border: 0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
             color: white;
-            border: none;
             cursor: pointer;
         }
-        .task {
-            background: #e9ffe9;
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .panel {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #12162a;
+            border: 1px solid #2f3863;
+        }
+
+        .status {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .status.ok { color: var(--success); }
+        .status.error { color: var(--danger); }
+
+        pre {
             margin-top: 10px;
+            white-space: pre-wrap;
+            background: #0a0d1b;
+            border: 1px solid #262f5c;
+            border-radius: 10px;
             padding: 10px;
-            border-radius: 5px;
+            color: #d4dcff;
+            font-size: 13px;
+        }
+
+        .hint {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            .row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
+<div class="app">
+    <h1>🎬 Veo 3 Creative Video AI</h1>
+    <p class="subtitle">
+        Bitta prompt yozasiz — tizim uni Veo 3 uchun boyitib, video generatsiya so‘rovi yuboradi.
+        API kalitni pastda kiriting yoki backend orqali `/api/generate-video` endpointini ishlating.
+    </p>
 
-<h1>📚 Uyga Vazifa</h1>
+    <div class="grid">
+        <div>
+            <label for="idea">1) Asosiy g‘oya (bitta prompt)</label>
+            <textarea id="idea" placeholder="Masalan: Samarqand bozorida tongda yomg‘irdan keyin kamera asta yuradi, sinematik uslub..."></textarea>
+        </div>
 
-<div class="box">
-    <select id="fan">
-        <option>Kimyo</option>
-        <option>Adabiyot</option>
-        <option>Matematika</option>
-        <option>Fizika</option>
-        <option>Ingliz tili</option>
-    </select>
+        <div class="row">
+            <div>
+                <label for="style">Uslub</label>
+                <select id="style">
+                    <option value="cinematic">Cinematic</option>
+                    <option value="anime">Anime</option>
+                    <option value="realistic">Realistic</option>
+                    <option value="documentary">Documentary</option>
+                    <option value="commercial">Commercial</option>
+                </select>
+            </div>
+            <div>
+                <label for="duration">Davomiylik (sekund)</label>
+                <input id="duration" type="number" min="4" max="30" value="8">
+            </div>
+            <div>
+                <label for="ratio">Nisbat</label>
+                <select id="ratio">
+                    <option value="16:9">16:9</option>
+                    <option value="9:16">9:16</option>
+                    <option value="1:1">1:1</option>
+                </select>
+            </div>
+        </div>
 
-    <input type="date" id="sana">
+        <div>
+            <label for="apiKey">Google AI API Key (ixtiyoriy, frontend test uchun)</label>
+            <input id="apiKey" type="password" placeholder="AIza...">
+        </div>
 
-    <textarea id="vazifa" placeholder="Uyga vazifani yozing..."></textarea>
+        <button id="createBtn" onclick="createVideo()">✨ 1 ta prompt bilan video yaratish</button>
+    </div>
 
-    <button onclick="qoshish()">➕ Qo‘shish</button>
-
-    <div id="royxat"></div>
+    <div class="panel">
+        <p id="status" class="status">Tayyor.</p>
+        <pre id="debug">So‘rov tafsilotlari shu yerda chiqadi...</pre>
+        <p class="hint">
+            Eslatma: ishlab chiqarish (production) rejimida API key'ni frontendga qo‘ymang.
+            Backend proxy ishlating va key'ni server muhitida saqlang.
+        </p>
+    </div>
 </div>
 
 <script>
-function qoshish() {
-    let fan = document.getElementById("fan").value;
-    let sana = document.getElementById("sana").value;
-    let vazifa = document.getElementById("vazifa").value;
+function buildCreativePrompt({ idea, style, duration, ratio }) {
+    return [
+        `Main idea: ${idea}`,
+        `Visual style: ${style}`,
+        `Duration: ${duration} seconds`,
+        `Aspect ratio: ${ratio}`,
+        'Camera: dynamic movement, smooth cinematic transitions',
+        'Lighting: dramatic, high contrast, realistic shadows',
+        'Details: rich textures, depth, natural motion',
+        'Output quality: ultra-detailed, creative storytelling'
+    ].join('. ');
+}
 
-    if (vazifa === "" || sana === "") {
-        alert("Iltimos, hamma joyni to‘ldiring!");
+async function createVideo() {
+    const idea = document.getElementById('idea').value.trim();
+    const style = document.getElementById('style').value;
+    const duration = Number(document.getElementById('duration').value || 8);
+    const ratio = document.getElementById('ratio').value;
+    const apiKey = document.getElementById('apiKey').value.trim();
+
+    const status = document.getElementById('status');
+    const debug = document.getElementById('debug');
+    const button = document.getElementById('createBtn');
+
+    if (!idea) {
+        status.textContent = 'Iltimos, hech bo‘lmasa 1 ta g‘oya yozing.';
+        status.className = 'status error';
         return;
     }
 
-    let div = document.createElement("div");
-    div.className = "task";
-    div.innerHTML = "<b>" + fan + "</b><br>Sana: " + sana + "<br>Vazifa: " + vazifa;
+    const prompt = buildCreativePrompt({ idea, style, duration, ratio });
+    const payload = {
+        model: 'veo-3',
+        prompt,
+        config: {
+            durationSeconds: duration,
+            aspectRatio: ratio
+        }
+    };
 
-    document.getElementById("royxat").appendChild(div);
+    status.textContent = 'Video generatsiya so‘rovi yuborilmoqda...';
+    status.className = 'status';
+    debug.textContent = JSON.stringify(payload, null, 2);
+    button.disabled = true;
 
-    document.getElementById("vazifa").value = "";
+    try {
+        let response;
+
+        if (apiKey) {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/veo-3:generateVideos?key=${encodeURIComponent(apiKey)}`;
+            response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            response = await fetch('/api/generate-video', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+
+        const data = await response.json();
+        status.textContent = '✅ Video yaratish jarayoni boshlandi. Natija pastda.';
+        status.className = 'status ok';
+        debug.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        status.textContent = `❌ Xatolik: ${error.message}`;
+        status.className = 'status error';
+    } finally {
+        button.disabled = false;
+    }
 }
 </script>
-
 </body>
 </html>
